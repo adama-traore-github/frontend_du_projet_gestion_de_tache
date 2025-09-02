@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Gestionnaire de Tâches</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 font-sans">
+
+    <!-- Barre de Navigation -->
+    <nav class="bg-white/70 backdrop-blur-lg sticky top-0 z-10 border-b border-gray-200">
+        <div class="container mx-auto max-w-4xl px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="text-2xl font-bold text-blue-600">TaskFlow</div>
+                <div id="nav-links" class="flex space-x-8">
+                    <a href="#" id="nav-all" class="nav-link">Toutes</a>
+                    <a href="#" id="nav-completed" class="nav-link">Terminées</a>
+                    <a href="#" id="nav-todo" class="nav-link">À faire</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenu Principal -->
+    <div class="container mx-auto max-w-2xl mt-10 p-4 sm:p-6">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 tracking-tight">Gérez votre journée</h1>
+            <p class="text-gray-500 mt-2">Atteignez vos objectifs, une tâche à la fois.</p>
+        </header>
+        
+        <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg border border-gray-200/50">
+            <form id="task-form" class="flex items-center gap-3 mb-6">
+                <input 
+                    type="text" 
+                    id="task-input"
+                    placeholder="Ajouter une tâche et appuyer sur Entrée..."
+                    class="flex-grow p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                    required
+                >
+                <button 
+                    type="submit"
+                    class="bg-indigo-600 text-white p-3 rounded-lg font-semibold hover:bg-indigo-700 transition-transform transform hover:scale-105 shadow-md flex items-center justify-center"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+            </form>
+            
+            <!-- Indicateur de chargement -->
+            <div id="loader" class="loader-container hidden">
+                <div class="loader"></div>
+            </div>
+
+            <!-- Conteneur pour la liste des tâches -->
+            <div id="task-list" class="space-y-3">
+                <!-- Les tâches seront ajoutées ici par JavaScript -->
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
